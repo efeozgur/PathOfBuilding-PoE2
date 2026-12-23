@@ -29,7 +29,6 @@ return {
 	["DoT DPS"] = "Zamanla hasar (DoT) kaynağının\nsaniyelik hasarı.",
 	["Total DPS inc. DoT"] = "Hit DPS + DoT DPS toplamı.",
 	["Bleed DPS"] = "Uygulanan Bleed'in saniyelik hasarı.",
-	["Corrupting Blood DPS"] = "Corrupting Blood etkisinin saniyelik\nhasarı.",
 	["Total Damage per Bleed"] = "Tek bir Bleed'in süresi boyunca\nverdiği toplam hasar.",
 	["Total DPS inc. Bleed"] = "Hit DPS + Bleed DPS toplamı.",
 	["Ignite DPS"] = "Uygulanan Ignite'ın saniyelik hasarı.",
