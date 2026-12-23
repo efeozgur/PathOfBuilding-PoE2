@@ -8,14 +8,15 @@
 
 1. [Releases](../../releases) sayfasından en son `PoB2-TR-….zip` dosyasını indir.
 2. ZIP'i bir klasöre çıkar (ör. `C:\PoB2-TR`). İçinden çalıştırma, önce çıkar.
-3. `runtime` klasöründeki **`Path{space}of{space}Building-PoE2.exe`** dosyasını çalıştır. (Dosya adındaki `{space}` gerçek addır.)
+3. **`Baslat.bat`** dosyasına çift tıkla. (İstersen `runtime` klasöründeki `Path{space}of{space}Building-PoE2.exe` dosyasını doğrudan da çalıştırabilirsin; dosya adındaki `{space}` gerçek addır.)
 
 Windows "tanınmayan uygulama" uyarısı verebilir; `.exe` imzasız. "Daha fazla bilgi → Yine de çalıştır" diyebilirsin. Çalıştırılan `.exe` orijinal projeninkiyle aynıdır.
 
 ### Bilmen gerekenler
 
-- **Sol altta "Dev Mode" yazısı ve sarı uyarı kutusu görünür.** Bu beklenen bir durum: program kaynak klasöründen çalıştığı için güncelleme denetimi kapalıdır. Böylece orijinal projenin güncellemesi Türkçe dosyaların üzerine yazmaz. Uyarıyı "Kapat" ile kapatabilirsin.
+- **Program kaynak klasöründen çalışır** (resmî kurulumdan farklı olarak), bu yüzden güncelleme denetimi kapalıdır. Böylece orijinal projenin güncellemesi Türkçe dosyaların üzerine yazmaz. Bunu belirten "Dev Mode" yazısı bu fork'ta gizlenmiştir.
 - **Otomatik güncelleme yoktur.** Yeni sürüm için yeni ZIP'i indirmelisin.
+- **Build'ler çıkışta sormadan yeniden kaydedilmez**, resmî sürümdeki gibi. (Normalde kaynak klasör kipinde bulunan sessiz otomatik kayıt bu fork'ta varsayılan olarak kapalıdır; Ayarlar'dan açılabilir.)
 - **Build'lerin ve ayarların** ZIP'i açtığın klasördeki `src` içine yazılır (`src\Builds`, `src\Settings.xml`). Yeni sürüme geçerken önce bunları yedekle ve yeni klasöre kopyala.
 - **Karakter içe aktarma** (Path of Exile ile giriş) orijinal projenin ayarlarını kullanır. Bu fork'ta o kısma dokunulmadı. Resmî bir ürün olmadığını unutma.
 

@@ -56,3 +56,4 @@ runtime/SimpleGraphic/Screenshots
 .deepseek_key
 __pycache__/
 *.pyc
+dist/

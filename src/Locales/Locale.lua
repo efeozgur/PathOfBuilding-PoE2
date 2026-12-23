@@ -10,6 +10,10 @@
 -- loading. Set it to false if the engine ever gains Unicode glyph support.
 local ASCII_ONLY = true
 
+-- The fork is run from its source folder, which is what turns on "Dev Mode" (and keeps the
+-- updater from overwriting the Turkish files). Hide the Dev Mode label and warning for users.
+HIDE_DEV_MODE_NOTICE = true
+
 local data = LoadModule("Locales/tr")
 
 -- bulk dictionary for the Configuration tab options; entries in tr.lua take priority

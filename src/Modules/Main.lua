@@ -114,6 +114,9 @@ function main:Init()
 	--self.showPublicBuilds = true
 	self.showFlavourText = true
 	self.showAnimations = true
+	-- fork: Dev Mode is only used to keep updates off, so behave like a normal install and
+	-- do not silently re-save builds on exit (the Options checkbox still overrides this)
+	self.disableDevAutoSave = HIDE_DEV_MODE_NOTICE and true or nil
 	self.showAllItemAffixes = true
 	self.disableScrollControlInteraction = false
 	self.errorReadingSettings = false
@@ -252,7 +255,7 @@ function main:Init()
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()
-		return launch.devMode
+		return launch.devMode and not HIDE_DEV_MODE_NOTICE
 	end
 	self.controls.dismissToast = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, function() return -self.mainBarHeight + self.toastHeight end, 80, 20 }, "Dismiss", function()
 		self.toastMode = "HIDING"
@@ -265,7 +268,7 @@ function main:Init()
 	self.mainBarHeight = 58
 	self.toastMessages = { }
 
-	if launch.devMode and GetTime() >= 0 and GetTime() < 15000 then
+	if launch.devMode and not HIDE_DEV_MODE_NOTICE and GetTime() >= 0 and GetTime() < 15000 then
 		t_insert(self.toastMessages, [[
 ^xFF7700Warning: ^7Developer Mode active!
 The program is currently running in developer

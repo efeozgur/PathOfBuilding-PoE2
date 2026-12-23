@@ -16,6 +16,7 @@ Usage (from anywhere):
     python tools/check_translations.py --markdown      # same, as Markdown (for an issue)
     python tools/check_translations.py --update-baseline
     python tools/check_translations.py --strict        # exit code 1 if anything is stale/new
+    python tools/check_translations.py --since REF     # also list UI strings added to the code since REF
 """
 import argparse
 import glob
@@ -138,6 +139,39 @@ def tree_templates():
     return templates
 
 
+def new_ui_strings(since):
+    """UI string literals ADDED to the code since `since` (e.g. by an upstream merge) that no
+    dictionary translates. Only the lines that actually changed are looked at, so this also
+    finds new labels, buttons and messages in files the other checks do not cover."""
+    import subprocess
+
+    diff = subprocess.run(
+        ["git", "diff", "-U0", since, "HEAD", "--", "src/Classes", "src/Modules/Build.lua",
+         "src/Modules/Main.lua", "src/Modules/BuildList.lua"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    ).stdout
+    known = read(LOC / "tr.lua") + "\n" + read(LOC / "tr_config.lua")
+    found = {}
+    for line in diff.splitlines():
+        if not line.startswith("+") or line.startswith("+++"):
+            continue
+        code = line[1:]
+        if code.strip().startswith("--"):
+            continue
+        for raw in re.findall(r'"((?:[^"\\]|\\.)*)"', code):
+            plain = strip_colour(raw).strip()
+            if len(plain) < 4 or not re.search(r"[A-Za-z]", plain) or not plain[:1].isupper():
+                continue
+            if re.fullmatch(r"[A-Z_ ]+", plain):  # engine keywords: anchors, fonts, key names
+                continue
+            if " " not in plain and not plain.endswith(":"):
+                continue
+            if raw in known or plain in known or plain.rstrip(": ") in known:
+                continue
+            found[raw] = True
+    return sorted(found)
+
+
 # --------------------------------------------------------------------------- report
 
 def build_report():
@@ -183,17 +217,25 @@ def main():
     ap.add_argument("--update-baseline", action="store_true", help="accept all currently untranslated strings")
     ap.add_argument("--strict", action="store_true", help="exit with 1 if there are dead keys or new strings")
     ap.add_argument("--limit", type=int, default=25, help="max lines listed per category")
+    ap.add_argument("--since", metavar="REF",
+                    help="also list UI strings added to the code since this git ref (e.g. before a merge)")
     args = ap.parse_args()
 
     dead, new = build_report()
+    if args.since:
+        new["New UI strings in changed code"] = new_ui_strings(args.since)
 
     if args.update_baseline:
         # "ignoreDead" holds keys that cannot be matched by a plain text search (the source builds
         # the string with concatenation or a format string), "untranslated" the strings that are
         # intentionally left in English. Review a report before accepting it.
+        previous = load_baseline()
+        ui_found = new.pop("New UI strings in changed code", None)
         data = {
             "ignoreDead": sorted({k for items in dead.values() for k in items}),
             "untranslated": {k: v for k, v in new.items()},
+            # accepted UI strings from diffs (only changes when --since is given)
+            "ignoreUi": sorted(set(previous.get("ignoreUi", [])) | set(ui_found or [])),
         }
         BASELINE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("baseline updated:", len(data["ignoreDead"]), "ignored dead keys,",
@@ -205,6 +247,10 @@ def main():
     dead = {cat: [k for k in items if k not in ignore_dead] for cat, items in dead.items()}
     untranslated = baseline.get("untranslated", {})
     new = {cat: [s for s in items if s not in set(untranslated.get(cat, []))] for cat, items in new.items()}
+    # UI strings found in a diff are checked against a separate ignore list (slot names, errors...)
+    ignore_ui = set(baseline.get("ignoreUi", []))
+    if "New UI strings in changed code" in new:
+        new["New UI strings in changed code"] = [s for s in new["New UI strings in changed code"] if s not in ignore_ui]
 
     total_dead = sum(len(v) for v in dead.values())
     total_new = sum(len(v) for v in new.values())

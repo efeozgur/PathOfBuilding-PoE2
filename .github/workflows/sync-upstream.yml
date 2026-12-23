@@ -55,7 +55,7 @@ jobs:
 
       - name: Translation coverage report
         if: env.MERGE == 'clean'
-        run: python3 tools/check_translations.py --markdown --limit 40 > report.md || true
+        run: python3 tools/check_translations.py --markdown --limit 40 --since origin/turkce-arayuz > report.md || true
 
       - name: Push the sync branch
         if: env.MERGE == 'clean'
