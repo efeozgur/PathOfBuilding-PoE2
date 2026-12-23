@@ -94,10 +94,15 @@ jobs:
 
           cat body.md >> "$GITHUB_STEP_SUMMARY"
 
+          # The REST API is used on purpose: `gh issue create` goes through GraphQL, which the
+          # workflow token is not always allowed to use in a fork ("Resource not accessible").
           title="Upstream sync: $BEHIND new commit(s)"
-          existing=$(gh issue list --state open --search "Upstream sync in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '[.[] | select(.pull_request == null and (.title | startswith("Upstream sync")))][0].number // empty' 2>/dev/null || true)
           if [ -n "$existing" ]; then
-            gh issue edit "$existing" --title "$title" --body-file body.md || echo "Could not update the issue."
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$existing" -f title="$title" -F body=@body.md > /dev/null \
+              || echo "Could not update the issue; the report is in the job summary."
           else
-            gh issue create --title "$title" --body-file body.md || echo "Could not create an issue (are Issues enabled in the repository settings?). The report is in the job summary."
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@body.md > /dev/null \
+              || echo "Could not create an issue (are Issues enabled?); the report is in the job summary."
           fi
