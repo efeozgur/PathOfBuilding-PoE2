@@ -12,6 +12,13 @@ local ASCII_ONLY = true
 
 local data = LoadModule("Locales/tr")
 
+-- bulk dictionary for the Configuration tab options; entries in tr.lua take priority
+for key, value in pairs(LoadModule("Locales/tr_config")) do
+	if data.exact[key] == nil then
+		data.exact[key] = value
+	end
+end
+
 local fold = {
 	["ç"] = "c", ["Ç"] = "C", ["ğ"] = "g", ["Ğ"] = "G", ["ı"] = "i", ["İ"] = "I",
 	["ö"] = "o", ["Ö"] = "O", ["ş"] = "s", ["Ş"] = "S", ["ü"] = "u", ["Ü"] = "U",
