@@ -1,0 +1,103 @@
+# Fork-only workflow: checks weekly whether upstream (PathOfBuildingCommunity/PathOfBuilding-PoE2, `dev`)
+# has new commits, tries a merge into a separate branch and reports the result in an issue.
+# It never changes `turkce-arayuz` itself; merging the sync branch is a manual decision.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the Turkish branch
+        uses: actions/checkout@v4
+        with:
+          ref: turkce-arayuz
+          fetch-depth: 0
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git
+          git fetch --no-tags upstream dev
+          echo "BEHIND=$(git rev-list --count HEAD..upstream/dev)" >> "$GITHUB_ENV"
+          echo "UPSTREAM_SHA=$(git rev-parse --short upstream/dev)" >> "$GITHUB_ENV"
+
+      - name: Try merging upstream into a sync branch
+        if: env.BEHIND != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync/upstream-dev
+          if git merge --no-edit upstream/dev; then
+            # GITHUB_TOKEN may not push changes to .github/workflows, so keep our own workflows
+            git rm -rf --quiet .github/workflows
+            git checkout origin/turkce-arayuz -- .github/workflows
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            echo "MERGE=clean" >> "$GITHUB_ENV"
+          else
+            git diff --name-only --diff-filter=U > conflicts.txt
+            git merge --abort
+            echo "MERGE=conflict" >> "$GITHUB_ENV"
+          fi
+
+      - name: Translation coverage report
+        if: env.MERGE == 'clean'
+        run: python3 tools/check_translations.py --markdown --limit 40 > report.md || true
+
+      - name: Push the sync branch
+        if: env.MERGE == 'clean'
+        run: git push --force origin sync/upstream-dev
+
+      - name: Write the summary and open or update an issue
+        if: env.BEHIND != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Upstream \`dev\` is ahead by **$BEHIND** commit(s) (latest: \`$UPSTREAM_SHA\`)."
+            echo
+            if [ "$MERGE" = "clean" ]; then
+              echo "A conflict-free merge is ready on branch \`sync/upstream-dev\`."
+              echo
+              echo "- Review it: https://github.com/$GITHUB_REPOSITORY/compare/turkce-arayuz...sync/upstream-dev"
+              echo "- Apply it locally:"
+              echo
+              echo '```'
+              echo 'git fetch origin'
+              echo 'git checkout turkce-arayuz'
+              echo 'git merge origin/sync/upstream-dev'
+              echo 'git push'
+              echo '```'
+              echo
+              echo "Then close this issue. Translations of strings that upstream changed stop matching and show in English until they are updated; see the report below."
+              echo
+              cat report.md
+            else
+              echo "**The merge has conflicts.** Resolve them locally (\`git merge upstream/dev\` on \`turkce-arayuz\`). Conflicting files:"
+              echo
+              sed 's/^/- `/; s/$/`/' conflicts.txt
+            fi
+          } > body.md
+
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+
+          title="Upstream sync: $BEHIND new commit(s)"
+          existing=$(gh issue list --state open --search "Upstream sync in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body-file body.md || echo "Could not update the issue."
+          else
+            gh issue create --title "$title" --body-file body.md || echo "Could not create an issue (are Issues enabled in the repository settings?). The report is in the job summary."
+          fi
