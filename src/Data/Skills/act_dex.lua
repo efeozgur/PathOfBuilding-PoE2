@@ -4,7 +4,7 @@
 -- Active Dexterity skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["AlchemistsBoonPlayer"] = {
 	name = "Alchemist's Boon",
@@ -1181,10 +1181,23 @@ skills["DetonatingArrowPlayer"] = {
 		[39] = { attackSpeedMultiplier = -55, baseMultiplier = 6.54, levelRequirement = 90, cost = { ManaPerMinute = 8101, }, },
 		[40] = { attackSpeedMultiplier = -55, baseMultiplier = 6.97, levelRequirement = 90, cost = { ManaPerMinute = 8621, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
-			end,
+	-- Preserve the Arrow's stage selection when the other view shows the Explosion.
+	parts = { { stages = true } },
+	preDamageFunc = function(activeSkill, output)
+		local effect = activeSkill.activeEffect
+		local selected = effect.statSet or effect.statSetCalcs
+		local arrow = effect.grantedEffect.statSets[1]
+		local stages
+		if selected.statSet == arrow then
+			stages = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+		else
+			-- The explosion only occurs at full charge and has no stage cap of its own.
+			stages = calcLib.buildSkillInstanceStats(effect, effect.grantedEffect, arrow).detonating_arrow_max_number_of_stages
+			activeSkill.skillModList:NewMod("Multiplier:DetonatingArrowStage", "BASE", stages, effect.grantedEffect.modSource)
+		end
+		activeSkill.skillData.hitTimeMultiplier = stages
+		activeSkill.skillData.channelTimeMultiplier = stages
+	end,
 	statSets = {
 		[1] = {
 			label = "Arrow",
@@ -1192,7 +1205,7 @@ skills["DetonatingArrowPlayer"] = {
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
 				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
-					mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 				["detonating_arrow_max_number_of_stages"] = {
 					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
@@ -1268,8 +1281,8 @@ skills["DetonatingArrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "detonating_arrow",
 			statMap = {
-				["detonating_arrow_max_number_of_stages"] = {
-					mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
+				["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 				},
 			},
 			baseFlags = {
@@ -5539,6 +5552,9 @@ skills["PlagueBearerPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			statMap = {
+				["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
+					mod("PlagueBearerStorageRate", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
+				},
 				["plague_bearer_maximum_stored_poison_damage"] = {
 					mod("PlagueBearerMaxDamage", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
 				},
@@ -7283,10 +7299,10 @@ skills["SnipePlayer"] = {
 		[39] = { attackSpeedMultiplier = -55, baseMultiplier = 7.88, levelRequirement = 90, cost = { ManaPerMinute = 13030, }, },
 		[40] = { attackSpeedMultiplier = -55, baseMultiplier = 8.28, levelRequirement = 90, cost = { ManaPerMinute = 13866, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Arrow",
@@ -9134,7 +9150,7 @@ skills["TornadoShotPlayer"] = {
 	baseTypeName = "Tornado Shot",
 	icon = "Art/2DArt/SkillIcons/RangerTornadoShotSkill.dds",
 	color = 2,
-	description = "Fire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados.",
+	description = "Fire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados. Returning Projectiles cannot be copied.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Area] = true, [SkillType.ProjectileSpeed] = true, [SkillType.ProjectileNumber] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Rain] = true, [SkillType.Barrageable] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.CannotChain] = true, [SkillType.Bow] = true, [SkillType.ObjectDurability] = true, [SkillType.Wind] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -9673,6 +9689,10 @@ skills["ToxicGrowthPlayer"] = {
 			label = "Pustules",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "toxic_growth_statset_0",
+			statMap = {
+				["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"] = { },
+				["toxic_pustule_max_additional_burst_base_radius_+"] = { },
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -11507,6 +11527,7 @@ skills["BonespearFieldPlayer"] = {
 	name = "Bonespear Field",
 	baseTypeName = "Bonespear Field",
 	icon = "Art/2DArt/SkillIcons/TheInfinitePursuit.dds",
+	fromItem = true, -- granted by UniqueGrantsBonespearFieldSkill1
 	color = 2,
 	description = "Stomp the ground causing a field of bone spears to burst out of the ground in front of you. The spears remain for a duration, or explode when enemies touch them, damaging, Maiming and Impaling them.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.Sustained] = true, [SkillType.Hazard] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, [SkillType.Physical] = true, },
@@ -11718,6 +11739,7 @@ skills["SerpentBearerPlayer"] = {
 	name = "Serpent Bearer",
 	baseTypeName = "Serpent Bearer",
 	icon = "Art/2DArt/SkillIcons/SerpentBearerSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSerpentBearer1
 	color = 2,
 	description = "While active, store Venom while you Sprint. When your sprint ends, this skill is Triggered to unleash the stored Venom to damage and apply Necrotic Poison to enemies around you.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, },
@@ -11833,6 +11855,7 @@ skills["SerpentBearerNovaPlayer"] = {
 	name = "Serpent Bearer",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RangerPlagueBearerSkill.dds",
+	fromItem = true, -- granted by UniqueGrantsSerpentBearer1
 	skillTypes = { [SkillType.Area] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.Physical] = true, [SkillType.Chaos] = true, [SkillType.Hit] = true, [SkillType.UsableWhileShapeshifted] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -11955,8 +11978,9 @@ skills["BlazingVortexPlayer"] = {
 	name = "Blazing Vortex",
 	baseTypeName = "Blazing Vortex",
 	icon = "Art/2DArt/SkillIcons/TheFlameofHope.dds",
+	fromItem = true, -- granted by UniqueBlazingVortexSkill1
 	color = 2,
-	description = "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices.",
+	description = "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning Projectiles cannot be copied.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Area] = true, [SkillType.ProjectileSpeed] = true, [SkillType.ProjectileNumber] = true, [SkillType.Totemable] = true, [SkillType.Triggerable] = true, [SkillType.Rain] = true, [SkillType.Barrageable] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.UsableWhileMoving] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.CannotChain] = true, [SkillType.Bow] = true, [SkillType.ObjectDurability] = true, [SkillType.Wind] = true, [SkillType.Cooldown] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -12170,4 +12194,4 @@ skills["BlazingVortexPlayer"] = {
 			},
 		},
 	}
-}			end
+}end
