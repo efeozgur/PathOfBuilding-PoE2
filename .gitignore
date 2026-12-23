@@ -50,3 +50,7 @@ runtime/SimpleGraphic/Screenshots
 
 .emmyrc.json
 .luarc.json
+
+# local API keys (never commit)
+*.key
+.deepseek_key

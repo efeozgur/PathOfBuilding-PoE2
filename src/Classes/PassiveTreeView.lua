@@ -1829,12 +1829,17 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				-- line = line .. "  ^8(Effect increased by "..incSmallPassiveSkillEffect.."%)"
 			end
 
+			local turkishLine = TranslateMod and TranslateMod(line)
 			if line ~= " " and (node.mods[i].extra or not node.mods[i].list) then
 				local line = colorCodes.UNSUPPORTED..line
 				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
 				tooltip:AddLine(fontSizeBig, line, "FONTIN SC")
 			else
 				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..line, "FONTIN SC")
+			end
+			if turkishLine then
+				-- Turkish translation of the modifier, shown dimmed under the English line
+				tooltip:AddLine(14, "^x8F8FC8" .. turkishLine)
 			end
 		end
 	end

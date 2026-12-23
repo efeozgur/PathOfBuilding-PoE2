@@ -166,6 +166,65 @@ function TranslateSideHelp(label)
 	return sideHelp[label]
 end
 
+-- Turkish translation of a passive tree modifier line (src/Locales/tr_tree.lua). Numbers in the
+-- line are replaced by {1}, {2}, ... to find the template, then put back into the translation.
+-- Returns nil when the line has no translation.
+local treeMods
+local function modTemplate(plain)
+	local numbers, parts, pos = { }, { }, 1
+	while true do
+		local s, e = plain:find("%d+", pos)
+		if not s then
+			break
+		end
+		local _, e2 = plain:find("^%.%d+", e + 1)
+		e = e2 or e
+		numbers[#numbers + 1] = plain:sub(s, e)
+		parts[#parts + 1] = plain:sub(pos, s - 1)
+		parts[#parts + 1] = "{" .. #numbers .. "}"
+		pos = e + 1
+	end
+	parts[#parts + 1] = plain:sub(pos)
+	return table.concat(parts), numbers
+end
+
+local function translateModLine(segment)
+	local template, numbers = modTemplate(StripEscapes(segment))
+	local translated = treeMods[template:match("^%s*(.-)%s*$")]
+	if not translated then
+		return nil
+	end
+	return (translated:gsub("{(%d+)}", function(index)
+		return numbers[tonumber(index)]
+	end))
+end
+
+function TranslateMod(line)
+	if type(line) ~= "string" then
+		return nil
+	end
+	if not treeMods then
+		treeMods = { }
+		local ok, loaded = pcall(LoadModule, "Locales/tr_tree")
+		if ok and type(loaded) == "table" then
+			for key, value in pairs(loaded) do
+				treeMods[key] = toAscii(value)
+			end
+		end
+	end
+	if not line:find("\n", 1, true) then
+		return translateModLine(line)
+	end
+	-- multi-line stats (keystones): every line has its own template
+	local out, any = { }, false
+	for segment in (line .. "\n"):gmatch("([^\n]*)\n") do
+		local translated = translateModLine(segment)
+		any = any or translated ~= nil
+		out[#out + 1] = translated or segment
+	end
+	return any and table.concat(out, "\n") or nil
+end
+
 local rawDrawString = DrawString
 local rawDrawStringWidth = DrawStringWidth
 
