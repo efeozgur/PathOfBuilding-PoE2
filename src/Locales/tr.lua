@@ -221,6 +221,107 @@ bölümünden bir yükleyici ile yeniden kurun.]],
 		["Average"] = "Ortalama",
 		["Crits Only"] = "Yalnızca Crit",
 
+		-- Skills tab
+		["Skill set:"] = "Skill seti:",
+		["Gem Options"] = "Gem Seçenekleri",
+		["Sort gems by DPS:"] = "Gem'leri DPS'e göre sırala:",
+		["Default gem level:"] = "Varsayılan gem seviyesi:",
+		["Show support gems:"] = "Support gem'leri göster:",
+		["Show legacy gems:"] = "Legacy gem'leri göster:",
+		["Enabled:"] = "Etkin:",
+		["Include in Full DPS:"] = "Full DPS'e dahil et:",
+		["Count:"] = "Adet:",
+		["Gem name:"] = "Gem adı:",
+		["Level:"] = "Seviye:",
+		["Quality:"] = "Kalite:",
+		["Remove this gem."] = "Bu gem'i kaldır.",
+		["At +20% Quality:"] = "+20% Kalitede:",
+		["Inactive Gems:"] = "Pasif Gem'ler:",
+		["Note: `count` numeric value scales the DPS of associated skill by a scalar."] = "Not: `count` sayısal değeri ilişkili skill'in DPS'ini bir çarpanla ölçekler.",
+		["To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-orbs),"] = "Totem, minion, projectile'ları shot-gun'lama (ör. VD, magma-orb),",
+		["multi-hit projectiles (e.g. ball-lightning), traps, mines."] = "çok vuruşlu projectile'lar (ör. ball-lightning), trap ve mine ile kullanılır.",
+		["This skill reserves Spirit in all weapon sets and must be enabled in all sets."] = "Bu skill tüm weapon set'lerde Spirit ayırır ve tüm set'lerde etkin olmalıdır.",
+
+		-- Items tab
+		["Item set:"] = "Item seti:",
+		["Trade for these items"] = "Bu item'lar için Trade",
+		["Contains searches from the official trading site to help find"] = "Resmî trade sitesinden aramalar içerir;",
+		["similar or better items for this build"] = "bu build için benzer veya daha iyi item bulmaya yardımcı olur",
+		["Passive tree:"] = "Pasif ağaç:",
+		["Equipped items:"] = "Takılı item'lar:",
+		["Import from:"] = "Şuradan içe aktar:",
+		["Craft item..."] = "Item craft et...",
+		["Create custom..."] = "Özel oluştur...",
+		["Edit..."] = "Düzenle...",
+		["Added Passives:"] = "Eklenen Pasifler:",
+		["Modifier sorting:"] = "Modifier sıralaması:",
+		["Add modifier..."] = "Modifier ekle...",
+		["Remove"] = "Kaldır",
+		["Manage Item Sets"] = "Item Setlerini Yönet",
+		["Name"] = "Ad",
+		["Type:"] = "Tür:",
+		["Create"] = "Oluştur",
+		["Craft Item"] = "Item Craft Et",
+		["The item is invalid."] = "Item geçersiz.",
+		["Check that the item's title and base name are in the correct format."] = "Item başlığının ve base adının doğru biçimde olduğunu kontrol edin.",
+		["For Rare and Unique items, the first 2 lines must be the title and base name. E.g.:"] = "Rare ve Unique item'larda ilk 2 satır başlık ve base adı olmalıdır. Örn.:",
+		["For Normal and Magic items, the base name must be somewhere in the first line. E.g.:"] = "Normal ve Magic item'larda base adı ilk satırın içinde olmalıdır. Örn.:",
+		["Edit Item Text"] = "Item Metnini Düzenle",
+		["Create Custom Item from Text"] = "Metinden Özel Item Oluştur",
+		["Roll Ranges"] = "Roll Aralıkları",
+		["Sort by:"] = "Sıralama:",
+		["Add Modifier to Item"] = "Item'a Modifier Ekle",
+		["Add"] = "Ekle",
+		["Unknown Item"] = "Bilinmeyen Item",
+		["Item base is not supported by the current version."] = "Bu item base'i mevcut sürümde desteklenmiyor.",
+		["Not yet available"] = "Henüz mevcut değil",
+
+		-- Items tab: help text, list placeholders, buttons and filters
+		[ [[^7Double-click an item from one of the lists,
+or copy and paste an item from in game
+(hover over the item and Ctrl+C) to view or edit
+the item and add it to your build. You can
+also clone an item within Path of Building by
+copying and pasting it with Ctrl+C and Ctrl+V.
+
+You can Control + Click an item to equip it, or
+drag it onto the slot.  This will also add it to
+your build if it's from the unique/template list.
+If there's 2 slots an item can go in,
+holding Shift will put it in the second.]] ] = [[^7Listelerden birine çift tıklayın ya da oyundaki
+bir item'ı kopyalayıp yapıştırın (item üzerine
+gelip Ctrl+C) ve item'ı görüntüleyip düzenleyin,
+build'inize ekleyin. Path of Building içinde de
+Ctrl+C ve Ctrl+V ile item'ı klonlayabilirsiniz.
+
+Bir item'ı Control + Tık ile takabilir veya slota
+sürükleyebilirsiniz. Unique/şablon listesinden
+ise build'inize de eklenir.
+Item iki slota girebiliyorsa, Shift'e basılı
+tutmak onu ikinci slota koyar.]],
+		["^x7F7F7FThis is the list of items that have been added to this build.\nYou can add items to this list by dragging them from\none of the other lists, or by clicking 'Add to build' when\nviewing an item."] = "^x7F7F7FBu, bu build'e eklenen item'ların listesidir.\nDiğer listelerden sürükleyerek veya bir item'a\nbakarken 'Add to build'e tıklayarak buraya\nitem ekleyebilirsiniz.",
+		["^x7F7F7FThis is a list of items that will be shared between all of\nyour builds.\nYou can add items to this list by dragging them from\none of the other lists."] = "^x7F7F7FBu, tüm build'leriniz arasında paylaşılacak\nitem'ların listesidir.\nDiğer listelerden sürükleyerek buraya\nitem ekleyebilirsiniz.",
+		["Shared items:"] = "Paylaşılan item'lar:",
+		["Sort"] = "Sırala",
+		["Del Unused"] = "Boşları Sil",
+		["Del All"] = "Tümü Sil",
+		["Any Loadout"] = "Tüm Loadout'lar",
+		["Current Loadout"] = "Geçerli Loadout",
+		["Unused Items"] = "Kullanılmayan",
+		["Any league"] = "Tüm league'ler",
+		["No league"] = "League yok",
+		["Any type"] = "Tüm türler",
+		["Any slot"] = "Tüm slotlar",
+		["Any requirements"] = "Tüm gereksinimler",
+		["Current level"] = "Mevcut seviye",
+		["Current attributes"] = "Mevcut attribute'lar",
+		["Current useable"] = "Şu an kullanılabilir",
+		["Obtainable"] = "Elde edilebilir",
+		["Any source"] = "Tüm kaynaklar",
+		["Unobtainable"] = "Elde edilemez",
+		["Anywhere"] = "Her yerde",
+		["Names"] = "Adlar",
+
 		-- Passive tree tab
 		["Search"] = "Ara",
 		["Search:"] = "Ara:",
@@ -327,6 +428,10 @@ bölümünden bir yükleyici ile yeniden kurun.]],
 		["The default location is:"] = "Varsayılan konum:",
 		["Character import status:"] = "Karakter içe aktarma durumu:",
 		["Save location:"] = "Kayıt konumu:",
+		["Source:"] = "Kaynak:",
+		["Sort by "] = "Sırala: ",
+		["Active Skill #"] = "Aktif Skill #",
+		["This skill cannot be used with the weapons equipped in Set"] = "Bu skill, takılı silahlarla kullanılamaz: Set",
 		["Points used:"] = "Kullanılan puan:",
 		["Game Version:"] = "Oyun Sürümü:",
 		["Compared build:"] = "Karşılaştırılan build:",
@@ -341,6 +446,7 @@ bölümünden bir yükleyici ile yeniden kurun.]],
 		["Not authenticated"] = "Yetkilendirilmedi",
 		["Authenticated"] = "Yetkilendirildi",
 		["Warning:"] = "Uyarı:",
+		["'s Main Minion Skill:"] = "'ın Ana Minion Skill'i:",
 		["Prefix your search with \""] = "Anoint tarifine göre aramak için başa \"",
 		[" to search by anoint recipe."] = " ekleyin.",
 		[" Gold ^7required to switch to this tree."] = " Gold ^7gerekir (bu ağaca geçmek için).",
