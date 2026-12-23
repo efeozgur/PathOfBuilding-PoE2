@@ -100,6 +100,96 @@ return {
 		["Scroll Down = Move left"] = "Aşağı kaydır = Sola git",
 		["Do not Autosave builds while on Dev branch"] = "Dev branch'indeyken build'leri otomatik kaydetme",
 
+		-- Developer Mode toast (first line, then the remaining lines as one block)
+		["^xFF7700Warning: ^7Developer Mode active!"] = "^xFF7700Uyarı: ^7Geliştirici Modu etkin!",
+		[ [[The program is currently running in developer
+mode, which is not intended for normal use.
+If you are not expecting this, then you may have
+set up the program from the source .zip instead
+of using one of the installers. If that is the case,
+please reinstall using one of the installers from
+the "Releases" section of the GitHub page.]] ] = [[Program şu anda geliştirici modunda çalışıyor;
+bu mod normal kullanım için tasarlanmamıştır.
+Bunu beklemiyorsanız, programı yükleyici yerine
+kaynak .zip dosyasından kurmuş olabilirsiniz.
+Öyleyse lütfen GitHub sayfasındaki "Releases"
+bölümünden bir yükleyici ile yeniden kurun.]],
+
+		-- Popup buttons and titles
+		["Update"] = "Güncelle",
+		["Delete"] = "Sil",
+		["Continue"] = "Devam",
+		["Overwrite"] = "Üzerine yaz",
+		["Overwrite?"] = "Üzerine yazılsın mı?",
+		["Confirm Delete"] = "Silmeyi Onayla",
+		["Confirm Folder Delete"] = "Klasör Silmeyi Onayla",
+		["Delete All"] = "Tümünü Sil",
+		["Delete Item"] = "Item'ı Sil",
+		["Delete Item Set"] = "Item Setini Sil",
+		["Delete Skill Set"] = "Skill Setini Sil",
+		["Delete Config Set"] = "Config Setini Sil",
+		["Delete Tree"] = "Ağacı Sil",
+		["Delete Loadout"] = "Loadout'u Sil",
+		["Delete Socket Group"] = "Socket Grubunu Sil",
+		["Delete Folder"] = "Klasörü Sil",
+		["Class Change"] = "Sınıf Değişikliği",
+		["Build Import"] = "Build İçe Aktarma",
+		["Tree Converted"] = "Ağaç Dönüştürüldü",
+		["Unknown Passive Tree Version"] = "Bilinmeyen Pasif Ağaç Sürümü",
+
+		-- Popup messages (one entry per line)
+		["Importing the passive tree will overwrite your current tree."] = "Pasif ağacı içe aktarmak mevcut ağacınızın üzerine yazar.",
+		["A folder cannot be copied into itself."] = "Bir klasör kendi içine kopyalanamaz.",
+		["A folder cannot be moved into itself."] = "Bir klasör kendi içine taşınamaz.",
+		["The folder is not empty."] = "Klasör boş değil.",
+		["Are you sure you want to delete all items in this build?"] = "Bu build'deki tüm item'ları silmek istediğinizden emin misiniz?",
+		["Are you sure you want to delete all socket groups in this build?"] = "Bu build'deki tüm socket gruplarını silmek istediğinizden emin misiniz?",
+		["This socket group cannot be deleted as it is created by an equipped item."] = "Bu socket grubu takılı bir item tarafından oluşturulduğu için silinemez.",
+		["Are you sure you want to delete build:"] = "Şu build'i silmek istediğinizden emin misiniz:",
+		["Are you sure you want to delete folder:"] = "Şu klasörü silmek istediğinizden emin misiniz:",
+		["Are you sure you want to delete it?"] = "Silmek istediğinizden emin misiniz?",
+		["This cannot be undone."] = "Bu işlem geri alınamaz.",
+		["Build file is empty or unreadable."] = "Build dosyası boş veya okunamıyor.",
+		["Failed to get PoEURL link. Try again later."] = "PoEURL bağlantısı alınamadı. Daha sonra tekrar deneyin.",
+		["A file already exists at:"] = "Şu konumda zaten bir dosya var:",
+		["Overwrite it?"] = "Üzerine yazılsın mı?",
+		["Couldn't save the build file:"] = "Build dosyası kaydedilemedi:",
+		["The build you are trying to load uses an unrecognised version of the passive skill tree."] = "Yüklemeye çalıştığınız build, pasif skill ağacının tanınmayan bir sürümünü kullanıyor.",
+		["You may need to update the program before loading this build."] = "Bu build'i yüklemeden önce programı güncellemeniz gerekebilir.",
+
+		-- Passive tree tab
+		["Search"] = "Ara",
+		["Search:"] = "Ara:",
+		["Reset"] = "Sıfırla",
+		["Import Tree"] = "Ağacı İçe Aktar",
+		["Export Tree"] = "Ağacı Dışa Aktar",
+		["Convert"] = "Dönüştür",
+		["Copy + Convert"] = "Kopyala + Dönüştür",
+		["Enter name for this passive tree:"] = "Bu pasif ağaç için ad girin:",
+		["Enter passive tree link:"] = "Pasif ağaç bağlantısını girin:",
+		["Resolving PoEURL link..."] = "PoEURL bağlantısı çözümleniyor...",
+		["Passive tree link:"] = "Pasif ağaç bağlantısı:",
+		["Shrink with PoEURL"] = "PoEURL ile kısalt",
+		["Shrinking..."] = "Kısaltılıyor...",
+		["Switching to this tree will give you:"] = "Bu ağaca geçmek size şunu verir:",
+		["Warning: resetting your passive tree cannot be undone."] = "Uyarı: pasif ağacınızı sıfırlamak geri alınamaz.",
+		["Warning: some or all of the passives may be de-allocated due to changes in the tree."] = "Uyarı: ağaçtaki değişiklikler nedeniyle bazı veya tüm pasifler kaldırılmış olabilir.",
+		["This is an older tree version, which may not be fully compatible with the current game version."] = "Bu eski bir ağaç sürümü; mevcut oyun sürümüyle tam uyumlu olmayabilir.",
+		["Uses Lua pattern matching for complex searches."] = "Karmaşık aramalar için Lua desen eşleştirmesini kullanır.",
+		["Limit of Node distance to search (lower = faster)"] = "Aranacak node mesafesi sınırı (düşük = daha hızlı)",
+
+		-- Passive tree node tooltips
+		["Available node options are:"] = "Kullanılabilir node seçenekleri:",
+		["This node is granted by an item. Removing it will cause no changes"] = "Bu node bir item tarafından veriliyor. Kaldırmak hiçbir şeyi değiştirmez",
+		["Tip: Right click this socket to go to the items page and choose the jewel for this socket."] = "İpucu: Bu soket için jewel seçmek üzere sağ tıklayıp item sayfasına gidin.",
+		["Tip: Hold Shift or Ctrl to hide this tooltip."] = "İpucu: Bu tooltip'i gizlemek için Shift veya Ctrl'ye basılı tutun.",
+		["Tip: Hold Ctrl to hide this tooltip."] = "İpucu: Bu tooltip'i gizlemek için Ctrl'ye basılı tutun.",
+		["Tip: Press Ctrl+D to disable the display of stat differences."] = "İpucu: Stat farklarının gösterimini kapatmak için Ctrl+D'ye basın.",
+		["Tip: Press Ctrl+D to enable the display of stat differences."] = "İpucu: Stat farklarının gösterimini açmak için Ctrl+D'ye basın.",
+		["Tip: To reach this node by a different path, hold Shift, then trace the path and click this node"] = "İpucu: Bu node'a farklı bir yoldan ulaşmak için Shift'e basılı tutun, yolu izleyin ve node'a tıklayın",
+		["Tip: Press Ctrl+C to copy this node's text."] = "İpucu: Bu node'un metnini kopyalamak için Ctrl+C'ye basın.",
+		["Shift + Right-Click to add a build note (PoE2 .build export)"] = "Build notu eklemek için Shift + Sağ Tık (PoE2 .build dışa aktarma)",
+
 		-- Generic popup buttons / titles
 		["Ok"] = "Tamam",
 		["Error"] = "Hata",
@@ -173,11 +263,28 @@ return {
 		["The default location is:"] = "Varsayılan konum:",
 		["Character import status:"] = "Karakter içe aktarma durumu:",
 		["Save location:"] = "Kayıt konumu:",
+		["Points used:"] = "Kullanılan puan:",
+		["Game Version:"] = "Oyun Sürümü:",
+		["Compared build:"] = "Karşılaştırılan build:",
+		["Distance to start:"] = "Başlangıca uzaklık:",
+		["Requires allocation of node:"] = "Şu node'un allocate edilmesi gerekir:",
+		["To search for multiple terms:"] = "Birden çok terim aramak için:",
+		["Are you sure you want to delete '"] = "Silmek istediğinizden emin misiniz: '",
 		["Expected format is 0x000000. The default value is"] = "Beklenen biçim 0x000000. Varsayılan değer",
 	},
 	-- phrases replaced anywhere inside dynamically built strings
 	sub = {
 		["Not authenticated"] = "Yetkilendirilmedi",
 		["Authenticated"] = "Yetkilendirildi",
+		["Warning:"] = "Uyarı:",
+		["Prefix your search with \""] = "Anoint tarifine göre aramak için başa \"",
+		[" to search by anoint recipe."] = " ekleyin.",
+		[" Gold ^7required to switch to this tree."] = " Gold ^7gerekir (bu ağaca geçmek için).",
+		[" Gold ^7required to unallocate these nodes"] = " Gold ^7gerekir (bu node'ları unallocate etmek için)",
+		[" Gold ^7required to unallocate this node"] = " Gold ^7gerekir (bu node'u unallocate etmek için)",
+		["No changes from allocating this node"] = "Bu node'u allocate etmekten değişiklik yok",
+		["No changes from unallocating this node"] = "Bu node'u unallocate etmekten değişiklik yok",
+		[" or the nodes leading to it"] = " veya ona giden node'lardan",
+		["Importing to the current build will erase ALL existing data for this build."] = "Mevcut build'e içe aktarmak bu build'in TÜM verilerini siler.",
 	},
 }
