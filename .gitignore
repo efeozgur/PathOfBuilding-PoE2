@@ -54,3 +54,5 @@ runtime/SimpleGraphic/Screenshots
 # local API keys (never commit)
 *.key
 .deepseek_key
+__pycache__/
+*.pyc
