@@ -394,9 +394,20 @@ function CalcsTabClass:Draw(viewPort, inputEvents)
 	if overlayBreakdown then
 		breakdown.shown = false
 	end
+	self.helpHover = nil
 	self:DrawControls(viewPort, self.selControl)
 	if overlayBreakdown then
 		breakdown.shown = true
+	end
+
+	-- Turkish hover help for stat labels, collected by CalcSectionControl while drawing
+	if self.helpHover and #main.popups == 0 then
+		self.helpTooltip = self.helpTooltip or new("Tooltip"):Tooltip()
+		self.helpTooltip:Clear()
+		self.helpTooltip:AddLine(14, self.helpHover.text)
+		SetDrawLayer(nil, 100)
+		self.helpTooltip:Draw(self.helpHover.x, self.helpHover.y, self.helpHover.w, self.helpHover.h, viewPort)
+		SetDrawLayer(nil, 0)
 	end
 
 	if self.displayData then

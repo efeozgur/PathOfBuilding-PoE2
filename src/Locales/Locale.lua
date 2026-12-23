@@ -120,6 +120,35 @@ end
 -- DrawString wrapper below can only match whole strings.
 TranslateUI = translate
 
+-- Hover help for the Calcs tab (src/Locales/tr_help.lua). Returns nil when there is no text,
+-- so rows without an entry simply show no tooltip. Section titles are looked up with
+-- section == nil, rows with the key "<section>|<label>".
+local helpData
+local function loadHelp()
+	helpData = { sections = { }, rows = { } }
+	local ok, loaded = pcall(LoadModule, "Locales/tr_help")
+	if not ok or type(loaded) ~= "table" then
+		return
+	end
+	for key, value in pairs(loaded.sections or { }) do
+		helpData.sections[key] = toAscii(value)
+	end
+	for key, value in pairs(loaded.rows or { }) do
+		helpData.rows[key] = toAscii(value)
+	end
+end
+
+function TranslateHelp(section, label)
+	if not helpData then
+		loadHelp()
+	end
+	label = StripEscapes(label or "")
+	if not section then
+		return helpData.sections[label]
+	end
+	return helpData.rows[StripEscapes(section) .. "|" .. label]
+end
+
 local rawDrawString = DrawString
 local rawDrawStringWidth = DrawStringWidth
 

@@ -243,6 +243,24 @@ function CalcSectionClass:FormatStr(str, actor, colData)
 	return str
 end
 
+-- Registers the hovered label so CalcsTab can draw a help tooltip on top of everything
+function CalcSectionClass:CheckHelpHover(x, y, w, h, section, label, viewPort)
+	if not TranslateHelp or not viewPort then
+		return
+	end
+	local cursorX, cursorY = GetCursorPos()
+	if cursorX < x or cursorX >= x + w or cursorY < y or cursorY >= y + h then
+		return
+	end
+	if cursorY < viewPort.y or cursorY >= viewPort.y + viewPort.height then
+		return
+	end
+	local text = TranslateHelp(section, label)
+	if text then
+		self.calcsTab.helpHover = { x = x, y = y, w = w, h = h, text = text }
+	end
+end
+
 function CalcSectionClass:Draw(viewPort, noTooltip)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
@@ -520,6 +538,9 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 				textColor = colorCodes.HIGHLIGHT
 			end
 			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(subSec.label or "")..":")
+			if not isOverlay and not noTooltip then
+				self:CheckHelpHover(lx, lineY, DrawStringWidth(16, "VAR BOLD", (subSec.label or "") .. ":"), 20, nil, subSec.label, viewPort)
+			end
 			if subSec.data.extra then
 				local ex = lx + DrawStringWidth(16, "VAR BOLD", subSec.label) + (isOverlay and 12 or 10)
 				DrawString(ex, lineY + 3, "LEFT", 16, "VAR", "^7"..formatCalcStr(subSec.data.extra, actor))
@@ -563,6 +584,9 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 								textColor = colorCodes.HIGHLIGHT
 							end
 							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")
+							if not noTooltip then
+								self:CheckHelpHover(drawX + 2, lineY + 2, 130, 18, subSec.label, rowData.label, viewPort)
+							end
 						end
 					elseif rowData.label then
 						DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", "^7"..rowData.label.."^7:")

@@ -276,6 +276,9 @@ bölümünden bir yükleyici ile yeniden kurun.]],
 		["Item base is not supported by the current version."] = "Bu item base'i mevcut sürümde desteklenmiyor.",
 		["Not yet available"] = "Henüz mevcut değil",
 
+		-- Skills tab: usage tips block (ends with a newline, as in the source)
+		["^7Usage Tips:\n- You can copy/paste socket groups using Ctrl+C and Ctrl+V.\n- Ctrl + Click to enable/disable socket groups.\n- Ctrl + Right click to include/exclude in FullDPS calculations.\n- Right click to set as the Main skill group.\n"] = "^7Kullanım İpuçları:\n- Socket gruplarını Ctrl+C / Ctrl+V ile kopyalayın.\n- Ctrl + Tık: socket grubunu aç/kapat.\n- Ctrl + Sağ Tık: FullDPS hesabına dahil et/çıkar.\n- Sağ Tık: Ana skill grubu olarak ayarla.\n",
+
 		-- Items tab: help text, list placeholders, buttons and filters
 		[ [[^7Double-click an item from one of the lists,
 or copy and paste an item from in game
