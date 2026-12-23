@@ -37,6 +37,22 @@ for key, value in pairs(data.prefix) do
 	table.insert(prefixesByByte[first], { key, toAscii(value) })
 end
 
+-- sub entries replace a phrase wherever it appears inside a longer, dynamically built string
+local subs = { }
+for key, value in pairs(data.sub or { }) do
+	table.insert(subs, { key, toAscii(value) })
+end
+
+local function applySubs(str)
+	for _, entry in ipairs(subs) do
+		local start, finish = str:find(entry[1], 1, true)
+		if start then
+			str = str:sub(1, start - 1) .. entry[2] .. str:sub(finish + 1)
+		end
+	end
+	return str
+end
+
 local function lookup(str)
 	local hit = exact[str]
 	if hit then
@@ -83,7 +99,7 @@ local function translate(text)
 			result = inner and colour .. inner
 		end
 	end
-	result = result or text
+	result = applySubs(result or text)
 	if cacheSize > 4000 then
 		-- dynamic strings (numbers, names) would grow the cache forever
 		cache, cacheSize = { }, 0
