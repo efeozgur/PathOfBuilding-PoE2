@@ -149,6 +149,23 @@ function TranslateHelp(section, label)
 	return helpData.rows[StripEscapes(section) .. "|" .. label]
 end
 
+-- Hover help for the sidebar stats (src/Locales/tr_help_side.lua), keyed by the plain label
+-- without colour codes or the trailing colon.
+local sideHelp
+function TranslateSideHelp(label)
+	if not sideHelp then
+		sideHelp = { }
+		local ok, loaded = pcall(LoadModule, "Locales/tr_help_side")
+		if ok and type(loaded) == "table" then
+			for key, value in pairs(loaded) do
+				sideHelp[key] = toAscii(value)
+			end
+		end
+	end
+	label = StripEscapes(label or ""):gsub(":%s*$", "")
+	return sideHelp[label]
+end
+
 local rawDrawString = DrawString
 local rawDrawStringWidth = DrawStringWidth
 

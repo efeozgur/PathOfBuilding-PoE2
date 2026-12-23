@@ -1480,9 +1480,39 @@ function buildMode:OnFrame(inputEvents)
 	local hovered = self.controls.statBox and self.controls.statBox.hoveredLine
 	self:SetDisplayStat(hovered, false)
 	self:DrawControls(main.viewPort)
+	self:DrawStatHelp(hovered)
 	if self.controls.breakdown.pinned and self.breakdownInputs and not self.selControl then
 		self:SelectControl(self.controls.breakdown)
 	end
+end
+
+-- Turkish hover help for a sidebar stat label. Drawn below the hovered row, inside the sidebar,
+-- because the stat breakdown popup already occupies the space to the right.
+function buildMode:DrawStatHelp(hovered)
+	if not hovered or not TranslateSideHelp or #main.popups > 0 then
+		return
+	end
+	local cursorX = GetCursorPos()
+	if cursorX >= hovered.x + 174 then
+		return -- only the label column, not the value
+	end
+	local label = hovered.line[1]
+	local text = type(label) == "string" and TranslateSideHelp(label)
+	if not text then
+		return
+	end
+	self.statHelpTooltip = self.statHelpTooltip or new("Tooltip"):Tooltip()
+	local tip = self.statHelpTooltip
+	tip:Clear()
+	tip:AddLine(14, text)
+	local _, tipHeight = tip:GetSize()
+	local y = hovered.y + hovered.line.height + 2
+	if y + tipHeight > main.screenH then
+		y = hovered.y - tipHeight - 2
+	end
+	SetDrawLayer(nil, 100)
+	tip:Draw(hovered.x + 4, y, nil, nil, main.viewPort)
+	SetDrawLayer(nil, 0)
 end
 
 function buildMode:SetDisplayStat(hovered, pin)
