@@ -16,6 +16,7 @@ ConExecute("set vid_resizable 3")
 ---@diagnostic disable-next-line: lowercase-global
 launch = { }
 SetMainObject(launch)
+LoadModule("Locales/Locale")
 jit.opt.start('maxtrace=20000', 'maxmcode=8192')
 collectgarbage("setpause", 400)
 

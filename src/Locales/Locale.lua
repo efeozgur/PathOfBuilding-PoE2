@@ -1,0 +1,109 @@
+-- Path of Building (PoE2) - Turkish UI layer (fork)
+--
+-- Wraps the engine's DrawString/DrawStringWidth and replaces UI text found in the
+-- dictionary (src/Locales/tr.lua). Anything not in the dictionary, which includes all
+-- game terms, is drawn untouched, so calculations and mod parsing are never affected.
+--
+-- The SimpleGraphic fonts only contain the 128 ASCII glyphs (extra table entries are
+-- ignored by the engine), so Turkish letters cannot be drawn. The dictionary is written
+-- with real Turkish characters and ASCII_ONLY folds them (ç->c, ş->s, ı->i ...) when
+-- loading. Set it to false if the engine ever gains Unicode glyph support.
+local ASCII_ONLY = true
+
+local data = LoadModule("Locales/tr")
+
+local fold = {
+	["ç"] = "c", ["Ç"] = "C", ["ğ"] = "g", ["Ğ"] = "G", ["ı"] = "i", ["İ"] = "I",
+	["ö"] = "o", ["Ö"] = "O", ["ş"] = "s", ["Ş"] = "S", ["ü"] = "u", ["Ü"] = "U",
+}
+
+local function toAscii(str)
+	if not ASCII_ONLY then
+		return str
+	end
+	return (str:gsub("[\194-\244][\128-\191]*", fold))
+end
+
+local exact = { }
+for key, value in pairs(data.exact) do
+	exact[key] = toAscii(value)
+end
+
+-- prefix entries translate the start of a string and keep the rest (names, numbers)
+local prefixesByByte = { }
+for key, value in pairs(data.prefix) do
+	local first = key:byte(1)
+	prefixesByByte[first] = prefixesByByte[first] or { }
+	table.insert(prefixesByByte[first], { key, toAscii(value) })
+end
+
+local function lookup(str)
+	local hit = exact[str]
+	if hit then
+		return hit
+	end
+	-- source strings sometimes end in a space (e.g. before a "\n" continuation)
+	local trimmed, spaces = str:match("^(.-)(%s+)$")
+	if trimmed and trimmed ~= "" then
+		hit = exact[trimmed]
+		if hit then
+			return hit .. spaces
+		end
+	end
+	local list = prefixesByByte[str:byte(1)]
+	if list then
+		for _, entry in ipairs(list) do
+			local key = entry[1]
+			if str:sub(1, #key) == key then
+				return entry[2] .. str:sub(#key + 1)
+			end
+		end
+	end
+end
+
+local cache, cacheSize = { }, 0
+
+local function translate(text)
+	if type(text) ~= "string" or text == "" then
+		return text
+	end
+	local cached = cache[text]
+	if cached then
+		return cached
+	end
+	local result = lookup(text)
+	if not result then
+		-- strings may start with a colour code such as ^7 or ^xRRGGBB
+		local colour, rest = text:match("^(%^x%x%x%x%x%x%x)(.+)$")
+		if not colour then
+			colour, rest = text:match("^(%^%d)(.+)$")
+		end
+		if colour then
+			local inner = lookup(rest)
+			result = inner and colour .. inner
+		end
+	end
+	result = result or text
+	if cacheSize > 4000 then
+		-- dynamic strings (numbers, names) would grow the cache forever
+		cache, cacheSize = { }, 0
+	end
+	cache[text] = result
+	cacheSize = cacheSize + 1
+	return result
+end
+
+-- Used where text is split or wrapped before drawing (e.g. Tooltip:AddLine), because the
+-- DrawString wrapper below can only match whole strings.
+TranslateUI = translate
+
+local rawDrawString = DrawString
+local rawDrawStringWidth = DrawStringWidth
+
+function DrawString(left, top, align, height, font, text)
+	return rawDrawString(left, top, align, height, font, translate(text))
+end
+
+function DrawStringWidth(height, font, text)
+	return rawDrawStringWidth(height, font, translate(text))
+end
