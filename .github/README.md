@@ -2,7 +2,7 @@
 
 [Path of Building Community (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) için arayüzü Türkçeleştiren **gayriresmî** bir fork. Orijinal projeyle bağlantılı değildir ve onlar tarafından onaylanmamıştır. Hesaplama motoru ve oyun verisi orijinaliyle aynıdır; yalnızca ekrandaki metinler ve yardım açıklamaları eklenmiştir.
 
-> Bu fork şu an orijinalin **0.26.0** sürümüne dayanıyor.
+> Bu fork şu an orijinalin **0.27.0** sürümüne ve sonrasındaki 1.0.1 yama güncellemelerine (upstream `dev`, 24 Aralık 2026) dayanıyor.
 
 ## İndirme ve çalıştırma
 
