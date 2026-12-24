@@ -8,6 +8,7 @@
 -- English because the calculation engine parses that text.
 return {
 	exact = {
+		["^1This node is a quest flag node and may have special allocation requirements in game."] = "^1Bu node bir görev (quest) bayrağı node'udur; oyunda özel allocate gereksinimleri olabilir.",
 		-- Top bar / generic buttons
 		["<< Back"] = "<< Geri",
 		["Save"] = "Kaydet",

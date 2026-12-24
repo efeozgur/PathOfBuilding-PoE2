@@ -1,6 +1,7 @@
 {
  "ignoreDead": [
   "Author name:",
+  "Pin lasts 3 seconds on enemies by default.",
   "Build name:",
   "Expected format is 0x000000. The default value is",
   "No changes from allocating this node",
